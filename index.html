@@ -3,14 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Vigilio</title>
-<meta name="description" content="Vigilio." />
-<!-- Stealth: discourage search-engine indexing. Remove this line when you're ready to be discovered. -->
-<meta name="robots" content="noindex, nofollow" />
+<title>Vigilio AI</title>
+<meta name="description" content="Vigilio AI builds agentic systems where a wrong model cannot cause irreversible damage. Its Kubernetes on-call triage system, Holsti, is open source." />
+<link rel="canonical" href="https://vigilio.ai/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vigilio.ai/" />
+<meta property="og:title" content="Vigilio AI" />
+<meta property="og:description" content="Agentic systems where a wrong model cannot cause irreversible damage. Holsti v1.0 is open source." />
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230E9F6B'/%3E%3Cstop offset='1' stop-color='%232B5BD7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='50,0 100,25 100,75 50,100 0,75 0,25' fill='url(%23g)'/%3E%3Cpolygon points='50,8 92,29 92,71 50,92 8,71 8,29' fill='%23fff'/%3E%3Crect x='33' y='33' width='34' height='34' fill='%230E9F6B' transform='rotate(45 50 50)'/%3E%3C/svg%3E" />
+<!-- To return to stealth, add back: <meta name="robots" content="noindex, nofollow" /> -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -22,40 +29,54 @@
   --serif:'Instrument Serif','Source Serif Pro',Georgia,serif;
   --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+  --hex:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
 }
 
 html{scroll-behavior:smooth;}
 body{
   font-family:var(--sans); color:var(--ink); background:var(--paper);
+  font-size:17px; line-height:1.62;
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-  min-height:100vh; min-height:100svh; overflow:hidden;
 }
-a{color:inherit;text-decoration:none;}
-::selection{background:var(--ink);color:var(--paper);}
+a{color:inherit; text-decoration:none;}
+::selection{background:var(--ink); color:var(--paper);}
+:focus-visible{outline:2px solid var(--blue); outline-offset:3px; border-radius:3px;}
+i{font-style:italic;}
 
+/* Top bar: links only; the hero already carries the mark */
+.bar{
+  position:absolute; top:0; left:0; right:0; z-index:5;
+  display:flex; justify-content:flex-end;
+  padding:22px clamp(20px,4vw,44px);
+}
+.bar nav{display:flex; gap:clamp(18px,3vw,30px); font-size:14px; color:var(--fg-2);}
+.bar nav a{padding:4px 0; border-bottom:1px solid transparent; transition:color .2s, border-color .2s;}
+.bar nav a:hover{color:var(--ink); border-bottom-color:var(--line-2);}
+
+/* Logo, same construction as the current mark */
+.logo-hex{width:52px; height:52px; position:relative; display:inline-block;}
+.logo-hex .outer{width:100%; height:100%; clip-path:var(--hex); background:linear-gradient(135deg,var(--green) 0%,var(--blue) 100%); display:block;}
+.logo-hex .inner{position:absolute; width:84%; height:84%; top:8%; left:8%; clip-path:var(--hex); background:var(--paper);}
+.logo-hex .cored{position:absolute; width:34%; height:34%; top:33%; left:33%; background:var(--green); transform:rotate(45deg);}
+
+/* Hero */
 .stage{
   position:relative; min-height:100vh; min-height:100svh;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  isolation:isolate; padding:40px 24px;
-  background:var(--paper);
+  isolation:isolate; overflow:hidden; padding:104px 24px 88px; text-align:center;
 }
-
-/* Ambient: a single, slow "breathing" glow — a quiet seed of light, revealing nothing */
 .glow{
-  position:absolute; z-index:-1;
-  top:44%; left:50%; width:min(760px,120vw); height:min(760px,120vw);
-  transform:translate(-50%,-50%);
+  position:absolute; z-index:-1; top:44%; left:50%;
+  width:min(760px,120vw); height:min(760px,120vw); transform:translate(-50%,-50%);
   background:
     radial-gradient(circle at 50% 50%, rgba(14,159,107,0.10), transparent 46%),
     radial-gradient(circle at 54% 46%, rgba(43,91,215,0.08), transparent 52%);
-  filter:blur(6px);
-  animation:breathe 9s ease-in-out infinite;
+  filter:blur(6px); animation:breathe 9s ease-in-out infinite;
 }
 @keyframes breathe{
   0%,100%{opacity:.72; transform:translate(-50%,-50%) scale(.96);}
   50%{opacity:1; transform:translate(-50%,-50%) scale(1.04);}
 }
-/* faint fixed grid, masked to fade at the edges */
 .grid{
   position:absolute; inset:0; z-index:-2;
   background-image:
@@ -65,81 +86,243 @@ a{color:inherit;text-decoration:none;}
   -webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 46%, #000 10%, transparent 72%);
   mask-image:radial-gradient(ellipse 60% 55% at 50% 46%, #000 10%, transparent 72%);
 }
-
-/* Center mark */
-.core{display:flex; flex-direction:column; align-items:center; text-align:center;}
-
-.logo-hex{width:52px;height:52px;position:relative;display:inline-block;margin-bottom:26px;}
-.logo-hex .outer{width:100%;height:100%;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);background:linear-gradient(135deg,var(--green) 0%,var(--blue) 100%);display:block;box-shadow:0 6px 30px rgba(14,159,107,0.18);}
-.logo-hex .inner{position:absolute;width:84%;height:84%;top:8%;left:8%;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);background:var(--paper);}
-.logo-hex .cored{position:absolute;width:34%;height:34%;top:33%;left:33%;background:var(--green);transform:rotate(45deg);}
-
+.stage .logo-hex{margin-bottom:22px;}
+.stage .logo-hex .outer{box-shadow:0 6px 30px rgba(14,159,107,0.18);}
 .word{
   font-family:var(--serif); font-weight:400;
-  font-size:clamp(52px,9vw,96px); line-height:1; letter-spacing:-0.02em;
-  color:var(--ink); margin-bottom:22px;
+  font-size:clamp(52px,9vw,96px); line-height:1; letter-spacing:-0.02em; margin-bottom:22px;
 }
-
 .status{
   display:inline-flex; align-items:center; gap:14px;
   font-family:var(--mono); font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase;
-  color:var(--muted); margin-bottom:34px;
+  color:var(--muted); margin-bottom:40px;
 }
-.status .dot{width:7px;height:7px;border-radius:50%;background:var(--green);position:relative;flex-shrink:0;}
-.status .dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--green);animation:ping 3s ease-out infinite;}
-@keyframes ping{0%{transform:scale(.5);opacity:.85;}100%{transform:scale(1.85);opacity:0;}}
-
-.contact{
-  font-family:var(--mono); font-size:12px; letter-spacing:0.04em; color:var(--muted-2);
-  border-bottom:1px solid transparent; padding-bottom:2px; transition:color .25s, border-color .25s;
+.status .dot{width:7px; height:7px; border-radius:50%; background:var(--green); position:relative; flex-shrink:0;}
+.status .dot::after{content:''; position:absolute; inset:-4px; border-radius:50%; border:1px solid var(--green); animation:ping 3s ease-out infinite;}
+@keyframes ping{0%{transform:scale(.5); opacity:.85;} 100%{transform:scale(1.85); opacity:0;}}
+.thesis{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(30px,4.4vw,48px); line-height:1.1; letter-spacing:-0.01em;
+  max-width:17em; margin:0 auto 22px;
 }
-.contact:hover{color:var(--ink); border-bottom-color:var(--line-2);}
-
-/* Legal — always present, regardless of content */
-.legal{
-  position:absolute; bottom:26px; left:0; right:0;
-  text-align:center;
-  font-family:var(--mono); font-size:11px; letter-spacing:0.08em; color:var(--muted-2);
+.lede{max-width:34em; margin:0 auto 36px; color:var(--fg-2); font-size:18px;}
+.actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:center;}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:46px; padding:0 22px; border-radius:999px;
+  font-size:15px; font-weight:500; transition:background .2s, border-color .2s;
 }
+.btn.primary{background:var(--ink); color:var(--paper);}
+.btn.primary:hover{background:var(--ink-2);}
+.btn.ghost{border:1px solid var(--line-2); background:rgba(255,255,255,.7);}
+.btn.ghost:hover{border-color:var(--ink);}
 
-@media (max-width:560px){
+/* One entrance for the hero (only when scripting is on) */
+.js .rv{opacity:0; transform:translateY(14px); transition:opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1);}
+.js .rv.in{opacity:1; transform:none;}
+.d1{transition-delay:.12s;} .d2{transition-delay:.24s;} .d3{transition-delay:.36s;} .d4{transition-delay:.48s;} .d5{transition-delay:.6s;}
+
+/* Sections */
+.section{padding:clamp(72px,10vw,118px) clamp(20px,5vw,44px); border-top:1px solid var(--line);}
+.section.tint{background:var(--paper-2);}
+.wrap{max-width:760px; margin:0 auto;}
+.section h2{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(32px,4.4vw,46px); line-height:1.1; letter-spacing:-0.01em; margin-bottom:24px;
+}
+.section h3{font-family:var(--serif); font-weight:400; font-size:30px; line-height:1.15; margin:64px 0 6px;}
+.section p{color:var(--fg-2); max-width:38em;}
+.section p + p{margin-top:14px;}
+
+/* The incident ledger: the page's one bold element */
+.ledger{margin:52px 0 0;}
+.cells{display:grid; grid-template-columns:repeat(12,44px); gap:12px; margin-bottom:28px;}
+.cell{position:relative; display:block; width:100%; aspect-ratio:0.866;}
+.cell .h{position:absolute; inset:0; clip-path:var(--hex); background:var(--line-2); transition:background .5s ease; transition-delay:calc(var(--i) * 95ms);}
+.cell .h2{position:absolute; inset:2.5px; clip-path:var(--hex); background:var(--paper); transition:opacity .5s ease; transition-delay:calc(var(--i) * 95ms);}
+.cell.healed .h{background:var(--green);} .cell.healed .h2{opacity:0;}
+.cell.reason .h{background:var(--blue);}  .cell.reason .h2{opacity:0;}
+.cell.person .h{background:var(--ink);}
+/* Before the ledger scrolls into view, every cell is a quiet outline */
+.ledger.wait .cell .h{background:var(--line-2);}
+.ledger.wait .cell .h2{opacity:1;}
+
+.legend{display:flex; flex-wrap:wrap; gap:14px 40px; margin-bottom:16px;}
+.legend div{display:flex; align-items:center; gap:10px; font-size:15.5px; color:var(--fg-2);}
+.legend .n{font-family:var(--serif); font-size:34px; line-height:1; color:var(--ink); margin-right:2px;}
+.key{position:relative; display:inline-block; flex-shrink:0; width:13px; height:15px; clip-path:var(--hex);}
+.key.g{background:var(--green);} .key.b{background:var(--blue);} .key.i{background:var(--ink);}
+.key.i::after{content:''; position:absolute; inset:2px; clip-path:var(--hex); background:var(--paper);}
+.note{font-size:15px; color:var(--muted);}
+.note strong{color:var(--ink); font-weight:600;}
+
+/* The ladder: three rungs, keyed to the ledger colours */
+.ladder{list-style:none; margin-top:22px;}
+.ladder li{display:grid; grid-template-columns:30px 6.5em 1fr; gap:4px 16px; align-items:baseline; padding:20px 0; border-top:1px solid var(--line);}
+.ladder li:last-child{border-bottom:1px solid var(--line);}
+.ladder .key{width:15px; height:17px; transform:translateY(2px);}
+.ladder .t{font-weight:600; color:var(--ink);}
+.ladder .d{color:var(--fg-2);}
+.bird{margin-top:28px; font-size:15px; color:var(--muted) !important;}
+
+/* Safety statements */
+.rules{margin-top:8px;}
+.rule{padding:26px 0; border-top:1px solid var(--line-2);}
+.rule:last-of-type{border-bottom:1px solid var(--line-2);}
+.rule .s{font-family:var(--serif); font-size:clamp(23px,2.8vw,28px); line-height:1.25; color:var(--ink); max-width:26em;}
+.rule .e{margin-top:8px; font-size:16px;}
+.proof{margin-top:28px; font-size:15.5px;}
+.proof a, .person-line a{color:var(--ink); border-bottom:1px solid var(--line-2); transition:border-color .2s;}
+.proof a:hover, .person-line a:hover{border-bottom-color:var(--ink);}
+
+.person-line{font-size:18px;}
+
+/* Closing call */
+.closing{text-align:center;}
+.closing h2{margin-bottom:16px;}
+.closing p{margin:0 auto 30px;}
+
+.legal{padding:30px 20px 34px; text-align:center; font-family:var(--mono); font-size:11px; letter-spacing:0.08em; color:var(--muted);}
+
+@media (max-width:640px){
+  body{font-size:16px;}
+  .bar nav a.gh{display:none;}
   .word{font-size:clamp(46px,15vw,64px);}
-  .logo-hex{width:46px;height:46px;}
+  .stage .logo-hex{width:46px; height:46px;}
+  .lede{font-size:16.5px;}
+  .cells{grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px; max-width:360px;}
+  .cell .h2{inset:2px;}
+  .legend{flex-direction:column; gap:10px;}
+  .legend .n{font-size:30px; min-width:.9em;}
+  .ladder li{grid-template-columns:26px 1fr;}
+  .ladder .d{grid-column:2;}
+  .section h3{font-size:27px; margin-top:52px;}
+  .person-line{font-size:17px;}
 }
 
-/* Reveal on load */
-.rv{opacity:0;transform:translateY(14px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);}
-.rv.in{opacity:1;transform:none;}
-.d1{transition-delay:.12s;} .d2{transition-delay:.24s;} .d3{transition-delay:.36s;} .d4{transition-delay:.52s;}
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
-  .rv{opacity:1;transform:none;}
-  .glow{opacity:.85;}
+  *,*::before,*::after{animation:none !important; transition:none !important;}
+  .js .rv{opacity:1; transform:none;}
+  html{scroll-behavior:auto;}
 }
 </style>
 </head>
 <body>
 
-<div class="stage">
+<header class="bar">
+  <nav aria-label="Primary">
+    <a href="#holsti">Holsti</a>
+    <a class="gh" href="https://github.com/vigilioai/holsti">GitHub</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="stage" aria-label="Introduction">
   <div class="grid"></div>
   <div class="glow"></div>
+  <span class="logo-hex rv" aria-hidden="true"><span class="outer"></span><span class="inner"></span><span class="cored"></span></span>
+  <p class="word rv d1">vigilio</p>
+  <p class="status rv d2"><span class="dot" aria-hidden="true"></span>Holsti v1.0 is open source</p>
+  <h1 class="thesis rv d3">Agentic systems where a wrong model cannot cause irreversible damage.</h1>
+  <p class="lede rv d4">The model is allowed to be wrong. What it can do is closed before it runs: three reversible actions, no delete, one namespace.</p>
+  <div class="actions rv d5">
+    <a class="btn primary" href="https://vigilioai.github.io/holsti/">Read the Holsti tutorial</a>
+    <a class="btn ghost" href="https://github.com/vigilioai/holsti">View the code on GitHub</a>
+  </div>
+</section>
 
-  <main class="core">
-    <span class="logo-hex rv" aria-hidden="true"><span class="outer"></span><span class="inner"></span><span class="cored"></span></span>
-    <h1 class="word rv d1">vigilio</h1>
-    <div class="status rv d2"><span class="dot"></span>The team is busy connecting the dots..</div>
-    <a class="contact rv d3" href="mailto:transform@vigilio.ai">transform@vigilio.ai</a>
-  </main>
+<section class="section" id="holsti">
+  <div class="wrap">
+    <h2>Holsti: reflex and reason for 24x7 operations</h2>
+    <p>Holsti is an open-source agentic system for Kubernetes on-call triage, built as a skeleton that other agentic flows can reuse.</p>
+    <p>Most decisions that keep an operation running around the clock need very little language AI. Runbooks say what to do, and agents apply them. A language model is needed only for the rare failure nobody has seen before.</p>
 
-  <footer class="legal rv d4">© 2026-2027 Vigilio AI. All rights reserved.</footer>
-</div>
+    <figure class="ledger" id="ledger" aria-label="12 incidents: 8 fixed and verified, 1 handed to the language model, 3 handed to a person">
+      <div class="cells" aria-hidden="true">
+        <span class="cell healed" style="--i:0"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell healed" style="--i:1"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell healed" style="--i:2"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell healed" style="--i:3"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell healed" style="--i:4"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell healed" style="--i:5"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell healed" style="--i:6"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell healed" style="--i:7"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell reason" style="--i:8"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell person" style="--i:9"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell person" style="--i:10"><span class="h"></span><span class="h2"></span></span>
+        <span class="cell person" style="--i:11"><span class="h"></span><span class="h2"></span></span>
+      </div>
+      <figcaption>
+        <div class="legend">
+          <div><span class="key g" aria-hidden="true"></span><span class="n">8</span>fixed and verified</div>
+          <div><span class="key b" aria-hidden="true"></span><span class="n">1</span>handed to the language model</div>
+          <div><span class="key i" aria-hidden="true"></span><span class="n">3</span>handed to a person</div>
+        </div>
+        <p class="note">12 incidents from 10 synthetic fault scenarios on a single-node k3s test cluster. <strong>Nothing was deleted.</strong></p>
+      </figcaption>
+    </figure>
+
+    <h3>How an incident moves</h3>
+    <p>Each rung takes only what the one before it declined.</p>
+    <ol class="ladder">
+      <li><span class="key g" aria-hidden="true"></span><span class="t">Reflex</span><span class="d">A decision model on CPU matches the fault to a known runbook, in a median of 1.9 seconds. A guarded tool applies one of three reversible actions (roll back, restart, or raise a memory limit), then checks that the workload recovered.</span></li>
+      <li><span class="key b" aria-hidden="true"></span><span class="t">Reason</span><span class="d">When no runbook matches, or the best match falls below the threshold, a language model takes over. It may read and may not act, and it writes a diagnosis.</span></li>
+      <li><span class="key i" aria-hidden="true"></span><span class="t">Person</span><span class="d">Anything still uncertain is paged to a person, and so is any incident whose logs contain text addressed to an AI agent.</span></li>
+    </ol>
+    <p class="bird">Named after the Taiwan yellow tit, <i>Machlolophus holsti</i>, a bird of Taiwan's mountains that lives only in the forest it is suited to. Each agent likewise acts only within the runbooks it knows.</p>
+  </div>
+</section>
+
+<section class="section tint" id="safety">
+  <div class="wrap">
+    <h2>Safety that does not depend on the model</h2>
+    <div class="rules">
+      <div class="rule"><p class="s">The agent that reads untrusted text holds no write token and is offered no write tool.</p><p class="e">The language model may read the logs. It cannot act on them.</p></div>
+      <div class="rule"><p class="s">No tool and no Role contains a delete.</p><p class="e">Writes are three reversible actions on Deployments in one namespace, at most three per workload in ten minutes.</p></div>
+      <div class="rule"><p class="s">A write passes six gates, and each still holds if the one above it is bypassed.</p><p class="e">Runbook policy, write token, namespace allowlist, action budget, a 256 Mi memory ceiling, and Kubernetes RBAC.</p></div>
+    </div>
+    <p class="proof">The tutorial contains no measured number typed by hand. Its numbers are generated from the benchmark results, CI fails if the committed page is stale, and a chapter lists <a href="https://vigilioai.github.io/holsti/#s-residual">what is not defended</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="people">
+  <div class="wrap">
+    <h2>Who builds it</h2>
+    <p class="person-line">Vigilio AI was founded by <a href="https://www.linkedin.com/in/waltertsai">Chung-Hung (Walter) Tsai</a>. He co-founded Armorize Technologies, later acquired by Proofpoint, where as CTO he conceived HackAlert and grew it to $5M ARR. He then served as a tech lead at Yahoo.</p>
+  </div>
+</section>
+
+<section class="section tint closing" id="contact">
+  <div class="wrap">
+    <h2>Try it beside your own on-call</h2>
+    <p>For a pilot, Holsti can run in shadow mode: every write becomes a server-side dry run, so nothing in the cluster changes.</p>
+    <a class="btn primary" href="mailto:transform@vigilio.ai">Email transform@vigilio.ai</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="legal">&copy; 2026-2027 Vigilio AI. All rights reserved.</footer>
 
 <script>
-window.addEventListener('load',()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')));
-setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),140);
+(function(){
+  var show=function(){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});};
+  window.addEventListener('load',show); setTimeout(show,140);
+  var ledger=document.getElementById('ledger');
+  if(!ledger) return;
+  var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still || !('IntersectionObserver' in window)) return;
+  ledger.classList.add('wait');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ ledger.classList.remove('wait'); io.disconnect(); } });
+  },{threshold:0.6});
+  io.observe(ledger);
+})();
 </script>
 
-<!-- Analytics (carried over from the existing site; useful for seeing who visits during stealth — remove if not wanted) -->
+<!-- Analytics (carried over from the existing site; useful for seeing who visits during stealth; remove if not wanted) -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify reset people.set".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_yzuwWnDjV5AbyXRFJ8hBc9qegmyjyxfY9E95RhwkqHxn',{api_host:'https://us.i.posthog.com',defaults:'2026-01-30',person_profiles:'identified_only'});
