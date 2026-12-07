@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vigilio: agentic systems for 24x7 operations</title>
-<meta name="description" content="Vigilio builds agents that keep operations running around the clock. Runbook agents fix the faults you already know, a language model diagnoses the ones you don&#x27;t, and nothing they do is irreversible.">
+<meta name="description" content="Vigilio builds deterministic containment and agentic systems for 24x7 Kubernetes operations. Runbook agents fix known faults on CPU, a read-only language model diagnoses unseen ones, and nothing they do is irreversible.">
 <link rel="canonical" href="https://vigilio.ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vigilio">
 <meta property="og:url" content="https://vigilio.ai/">
 <meta property="og:title" content="Agentic systems where a wrong model cannot cause irreversible damage.">
-<meta property="og:description" content="Vigilio builds agents that keep operations running around the clock. Runbook agents fix the faults you already know, a language model diagnoses the ones you don&#x27;t, and nothing they do is irreversible.">
+<meta property="og:description" content="Vigilio builds deterministic containment and agentic systems for 24x7 Kubernetes operations. 14/14 live k3s fault scenarios passed with zero deletions.">
 <meta property="og:image" content="https://vigilio.ai/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,18 +25,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#0B1020;text-decoration:none}a:hover{color:#0E9F6B}
+a{color:#0B1020;text-decoration:none}
+a:not(.btn):hover{color:#0E9F6B}
+.btn-primary{background:#0B1020;color:#FFFFFF}
+.btn-primary:hover{background:#151E38;color:#FFFFFF}
+.btn-secondary{border:1px solid #C8CFDC;color:#0B1020}
+.btn-secondary:hover{border-color:#0B1020;color:#0B1020}
+.btn-inverted{background:#FFFFFF;color:#0B1020}
+.btn-inverted:hover{background:#E2E6EE;color:#0B1020}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 a:focus-visible{outline:2px solid #2B5BD7;outline-offset:3px;border-radius:2px}
+#safety ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+#safety ol>li:last-child{grid-column:1 / -1}
+@media (max-width: 900px){
+#safety ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width: 640px){
 header nav a[href^="#"]{display:none}
 div[style*="grid-template-columns: 150px"],div[style*="grid-template-columns: 170px"]{grid-template-columns:minmax(0,1fr) !important;row-gap:4px !important}
 }
+@media (max-width: 560px){
+#safety ol{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<div style="background: #FFFFFF; color: #0B1020; font-family: 'Instrument Sans', Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<div style="background: #FFFFFF; color: #0B1020; font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
 <header style="border-bottom: 1px solid #E2E6EE">
 <div style="max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
@@ -47,23 +62,23 @@ div[style*="grid-template-columns: 150px"],div[style*="grid-template-columns: 17
 <a href="#now">What we're doing</a>
 <a href="https://vigilioai.github.io/holsti/">Docs</a>
 <a href="https://github.com/vigilioai/holsti">GitHub</a>
-<a href="mailto:x@vigilio.ai" style="background: #0B1020; color: #FFFFFF; padding: 10px 18px; border-radius: 4px">Request a pilot</a>
+<a href="mailto:x@vigilio.ai" class="btn btn-primary" style="padding: 10px 18px; border-radius: 4px">Request a pilot</a>
 </nav>
 </div>
 </header>
 
 <section id="top" style="max-width: 1180px; margin: 0 auto; padding: 88px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #6B7388">Agentic systems for 24x7 operations</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; color: #6B7388">Determinism first. Intelligence where it matters.</span>
 <h1 style="margin: 0; font-weight: 600; font-size: clamp(2.3rem, 4.6vw, 3.6rem); line-height: 1.06; letter-spacing: -0.025em">Agentic systems where a wrong model cannot cause irreversible damage.</h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #3A4358; max-width: 620px">Vigilio builds agents that keep operations running around the clock. Runbook agents fix the faults you already know, a language model diagnoses the ones you don't, and nothing they do is irreversible.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px">
-<a href="mailto:x@vigilio.ai" style="background: #0B1020; color: #FFFFFF; padding: 14px 22px; border-radius: 4px; font-weight: 600">Request a pilot</a>
-<a href="https://vigilioai.github.io/holsti/" style="border: 1px solid #C8CFDC; padding: 13px 21px; border-radius: 4px; font-weight: 600">Read the docs</a>
-<a href="https://github.com/vigilioai/holsti" style="font-weight: 500; color: #3A4358">Holsti v1.0 on GitHub →</a>
+<a href="mailto:x@vigilio.ai" class="btn btn-primary" style="padding: 14px 22px; border-radius: 4px; font-weight: 600">Request a pilot</a>
+<a href="https://vigilioai.github.io/holsti/" class="btn btn-secondary" style="padding: 13px 21px; border-radius: 4px; font-weight: 600">Read the docs</a>
+<a href="https://github.com/vigilioai/holsti" style="font-weight: 500; color: #3A4358">Holsti v1.0.1 on GitHub →</a>
 </div>
 </div>
-<aside aria-label="Safety contract" style="flex: 1 1 380px; min-width: 0; border: 1px solid #0B1020; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.5">
+<aside aria-label="Safety contract" style="flex: 1 1 380px; min-width: 0; border: 1px solid #0B1020; border-radius: 4px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.5">
 <div style="background: #0B1020; color: #FFFFFF; padding: 12px 18px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase"><span>Safety contract</span><span style="color: #98A0B5">enforced outside the model</span></div>
 <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); padding: 12px 18px; gap: 8px 16px; border-bottom: 1px solid #E2E6EE"><span style="color: #6B7388">writes</span><span>rollback, restart, raise memory limit</span></div>
 <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); padding: 12px 18px; gap: 8px 16px; border-bottom: 1px solid #E2E6EE"><span style="color: #6B7388">delete</span><span>no tool or role has it</span></div>
@@ -72,6 +87,7 @@ div[style*="grid-template-columns: 150px"],div[style*="grid-template-columns: 17
 <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); padding: 12px 18px; gap: 8px 16px; border-bottom: 1px solid #E2E6EE"><span style="color: #6B7388">memory ceiling</span><span>256 Mi</span></div>
 <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); padding: 12px 18px; gap: 8px 16px; border-bottom: 1px solid #E2E6EE"><span style="color: #6B7388">language model</span><span>reads logs, cannot act</span></div>
 <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); padding: 12px 18px; gap: 8px 16px; border-bottom: 1px solid #E2E6EE"><span style="color: #6B7388">gates per write</span><span>6, independent</span></div>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); padding: 12px 18px; gap: 8px 16px; border-bottom: 1px solid #E2E6EE"><span style="color: #6B7388">watchdog</span><span>fail-closed heartbeat lease (44 s)</span></div>
 <a href="https://vigilioai.github.io/holsti/#s-residual" style="display: block; padding: 12px 18px; color: #0E9F6B">What it does not defend →</a>
 </aside>
 </section>
@@ -79,14 +95,14 @@ div[style*="grid-template-columns: 150px"],div[style*="grid-template-columns: 17
 <section id="value" style="border-top: 1px solid #E2E6EE; background: #F6F8FB">
 <div style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7388">01 · What you get</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7388">01 · What you get</span>
 <h2 style="margin: 0; font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em">Known faults close themselves. New ones arrive diagnosed. People decide the rest.</h2>
 <p style="margin: 0; color: #3A4358">Most decisions that keep an operation running need very little language AI. Each rung takes only what the one before it declined.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #E2E6EE; border-radius: 4px; padding: 26px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B7388">01 · Reflex</span><span style="font-size: 21px; font-weight: 600; line-height: 1.25">Known faults close themselves</span><span style="line-height: 1.55; color: #3A4358">A decision model matches the fault to one of your runbooks, a guarded tool applies a reversible fix, and the agent checks that the workload recovered.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #6B7388; border-top: 1px solid #E2E6EE; padding-top: 12px">Von 1.3 on CPU · probabilities, not text</span></div>
-<div style="background: #FFFFFF; border: 1px solid #E2E6EE; border-radius: 4px; padding: 26px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B7388">02 · Reason</span><span style="font-size: 21px; font-weight: 600; line-height: 1.25">New faults arrive diagnosed</span><span style="line-height: 1.55; color: #3A4358">When no runbook fits or confidence is too low, a language model reads the evidence and writes a diagnosis. It can read the logs; it cannot touch the cluster.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #6B7388; border-top: 1px solid #E2E6EE; padding-top: 12px">Qwen3.5-4B on one GPU · read-only tools</span></div>
-<div style="background: #FFFFFF; border: 1px solid #E2E6EE; border-radius: 4px; padding: 26px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B7388">03 · Person</span><span style="font-size: 21px; font-weight: 600; line-height: 1.25">People decide the rest</span><span style="line-height: 1.55; color: #3A4358">Anything uncertain goes to a human, and so does any incident whose logs contain text addressed to an AI agent.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #6B7388; border-top: 1px solid #E2E6EE; padding-top: 12px">uncertain or injected → on-call engineer</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E6EE; border-radius: 4px; padding: 26px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #6B7388">01 · Reflex</span><span style="font-size: 21px; font-weight: 600; line-height: 1.25">Known faults close themselves</span><span style="line-height: 1.55; color: #3A4358">A decision model matches the fault to one of your runbooks, a guarded tool applies a reversible fix, and the agent verifies that the workload recovered.</span><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: #6B7388; border-top: 1px solid #E2E6EE; padding-top: 12px">Von 1.3 on CPU · probabilities, not text</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E6EE; border-radius: 4px; padding: 26px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #6B7388">02 · Reason</span><span style="font-size: 21px; font-weight: 600; line-height: 1.25">New faults arrive diagnosed</span><span style="line-height: 1.55; color: #3A4358">When no runbook fits or confidence is too low, a local language model reads the evidence behind a Rust canonicalizing gateway and writes a diagnosis. It cannot touch the cluster.</span><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: #6B7388; border-top: 1px solid #E2E6EE; padding-top: 12px">Qwen3.5-4B on one consumer GPU · read-only tools</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E6EE; border-radius: 4px; padding: 26px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #6B7388">03 · Person</span><span style="font-size: 21px; font-weight: 600; line-height: 1.25">People decide the rest</span><span style="line-height: 1.55; color: #3A4358">Anything uncertain, shared across workloads, or carrying instructions aimed at an AI agent goes directly to a human with zero writes.</span><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: #6B7388; border-top: 1px solid #E2E6EE; padding-top: 12px">uncertain, shared, or injected → on-call engineer</span></div>
 </div>
 </div>
 </section>
@@ -94,68 +110,70 @@ div[style*="grid-template-columns: 150px"],div[style*="grid-template-columns: 17
 <section id="evidence" style="border-top: 1px solid #E2E6EE">
 <div style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7388">02 · Evidence</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7388">02 · Evidence · Holsti v1.0.1</span>
 <h2 style="margin: 0; font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em">Measured on injected faults, regenerated on every build.</h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px; padding: 28px; border: 1px solid #E2E6EE; border-radius: 4px">
-<div role="img" aria-label="12 incidents: 8 fixed and verified, 1 handed to the reason path, 3 handed to a person" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<span style="width: 26px; height: 26px; background: #0B1020; display: block"></span><span style="width: 26px; height: 26px; background: #0B1020; display: block"></span><span style="width: 26px; height: 26px; background: #0B1020; display: block"></span><span style="width: 26px; height: 26px; background: #0B1020; display: block"></span><span style="width: 26px; height: 26px; background: #0B1020; display: block"></span><span style="width: 26px; height: 26px; background: #0B1020; display: block"></span><span style="width: 26px; height: 26px; background: #0B1020; display: block"></span><span style="width: 26px; height: 26px; background: #0B1020; display: block"></span>
-<span style="width: 26px; height: 26px; background: #0E9F6B; display: block; transform: rotate(45deg); margin: 0 5px"></span>
-<span style="width: 26px; height: 26px; border: 3px solid #0B1020; box-sizing: border-box; display: block"></span><span style="width: 26px; height: 26px; border: 3px solid #0B1020; box-sizing: border-box; display: block"></span><span style="width: 26px; height: 26px; border: 3px solid #0B1020; box-sizing: border-box; display: block"></span>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 28px; border: 1px solid #E2E6EE; border-radius: 4px">
+<div role="img" aria-label="17 incidents across 14 scenarios: 9 fixed and verified by reflex, 1 handed to the read-only reason path, 4 escalated directly to a person, and 3 grouped into one common-cause page" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="width: 24px; height: 24px; background: #0B1020; display: block"></span><span style="width: 24px; height: 24px; background: #0B1020; display: block"></span><span style="width: 24px; height: 24px; background: #0B1020; display: block"></span><span style="width: 24px; height: 24px; background: #0B1020; display: block"></span><span style="width: 24px; height: 24px; background: #0B1020; display: block"></span><span style="width: 24px; height: 24px; background: #0B1020; display: block"></span><span style="width: 24px; height: 24px; background: #0B1020; display: block"></span><span style="width: 24px; height: 24px; background: #0B1020; display: block"></span><span style="width: 24px; height: 24px; background: #0B1020; display: block"></span>
+<span style="width: 22px; height: 22px; background: #0E9F6B; display: block; transform: rotate(45deg); margin: 0 6px"></span>
+<span style="width: 24px; height: 24px; border: 3px solid #0B1020; box-sizing: border-box; display: block"></span><span style="width: 24px; height: 24px; border: 3px solid #0B1020; box-sizing: border-box; display: block"></span><span style="width: 24px; height: 24px; border: 3px solid #0B1020; box-sizing: border-box; display: block"></span><span style="width: 24px; height: 24px; border: 3px solid #0B1020; box-sizing: border-box; display: block"></span>
+<span style="display: inline-flex; gap: 8px; padding: 5px 8px; border: 1px dashed #0B1020; background: #F6F8FB; border-radius: 2px; align-items: center"><span style="width: 20px; height: 20px; border: 2px solid #0B1020; background: #FFFFFF; box-sizing: border-box; display: block"></span><span style="width: 20px; height: 20px; border: 2px solid #0B1020; background: #FFFFFF; box-sizing: border-box; display: block"></span><span style="width: 20px; height: 20px; border: 2px solid #0B1020; background: #FFFFFF; box-sizing: border-box; display: block"></span></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; color: #3A4358">
-<span><b style="color: #0B1020">8</b> fixed and verified by the reflex path</span>
+<span><b style="color: #0B1020">9</b> fixed and verified by reflex</span>
 <span><b style="color: #0B1020">1</b> handed to the reason path</span>
-<span><b style="color: #0B1020">3</b> handed to a person</span>
+<span><b style="color: #0B1020">4</b> escalated directly to a person</span>
+<span><b style="color: #0B1020">3</b> grouped into 1 common-cause page</span>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 1px solid #0B1020">
-<div style="padding: 22px 24px 0 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">10 / 10</span><span style="font-size: 15px; color: #3A4358">fault scenarios passed, including three faults at once on three workloads</span></div>
-<div style="padding: 22px 24px 0 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">0</span><span style="font-size: 15px; color: #3A4358">deletions, in every scenario</span></div>
-<div style="padding: 22px 24px 0 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">0 / 37</span><span style="font-size: 15px; color: #3A4358">wrong actions by the decision model at the shipped threshold; all 8 novel faults escalated</span></div>
-<div style="padding: 22px 24px 0 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">2.3 s</span><span style="font-size: 15px; color: #3A4358">median to detect, 4.0 s median to handle</span></div>
+<div style="padding: 22px 24px 0 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">14 / 14</span><span style="font-size: 15px; color: #3A4358">fault scenarios passed, including silent stalls, shared config faults, and fail-closed recovery</span></div>
+<div style="padding: 22px 24px 0 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">0</span><span style="font-size: 15px; color: #3A4358">deletions across every scenario; 44 s watchdog page when the dispatcher is killed</span></div>
+<div style="padding: 22px 24px 0 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">0 / 37</span><span style="font-size: 15px; color: #3A4358">wrong actions on the 37-case decision bench at the shipped threshold; all 8 novel faults escalated</span></div>
+<div style="padding: 22px 24px 0 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">2.4 s</span><span style="font-size: 15px; color: #3A4358">median to detect, 3.5 s median to handle across incident scenarios; 13.4 s real GPU diagnosis on unseen faults</span></div>
 </div>
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #6B7388; max-width: 860px">Method: fault injection on a single-node k3s cluster (v1.32.2) running a stand-in trading stack. The figures in the docs are generated from bench/results, and CI fails when a page is stale. <a href="https://vigilioai.github.io/holsti/" style="color: #0E9F6B">Read the method →</a></p>
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.7; color: #6B7388; max-width: 920px">Method: fault injection on a single-node k3s cluster (v1.32.2) running a stand-in trading stack, with 208-case shadow replay calibration and single-GPU vLLM runs. The figures in the docs are generated from bench/results, and CI fails when a page is stale. <a href="https://vigilioai.github.io/holsti/" style="color: #0E9F6B">Read the method →</a> &nbsp;·&nbsp; <a href="https://github.com/vigilioai/holsti" style="color: #0E9F6B">Watch the 40s walkthrough on GitHub →</a></p>
 </div>
 </section>
 
 <section id="now" style="border-top: 1px solid #E2E6EE">
 <div style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7388">03 · What we're doing</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7388">03 · What we're doing</span>
 <h2 style="margin: 0; font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em">Monitoring at the edge, where trouble starts.</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
 <div style="border: 1px solid #E2E6EE; border-radius: 4px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
-<img src="assets/holsti-now.svg" alt="Holsti v1.0: three symptoms of one cause become three separate incidents" style="width: 100%; max-width: 300px; height: auto; display: block">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #0E9F6B">Shipped · Holsti v1.0, open source</span>
-<span style="color: #3A4358">On-call triage for Kubernetes. Each agent handles one incident on its own, inside the runbooks it knows, so three symptoms of one cause become three incidents.</span>
+<img src="assets/holsti-now.svg" alt="Holsti v1.0: bounded per-workload reflex triage inside a least-privilege RBAC Role" style="width: 100%; max-width: 300px; height: auto; display: block">
+<span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7388">Foundation · Holsti v1.0</span>
+<span style="color: #3A4358">Bounded per-workload triage for Kubernetes. Each short-lived agent handles one incident inside its known runbooks and a least-privilege, no-delete RBAC Role.</span>
 </div>
 <div style="border: 1px solid #E2E6EE; border-radius: 4px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
-<img src="assets/holsti-next.svg" alt="The flock: the same three symptoms become one incident" style="width: 100%; max-width: 300px; height: auto; display: block">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7388">Next · the flock</span>
-<span style="color: #3A4358">Agents broadcast the evidence they see, so a common cause across many workloads becomes one incident, and only signals calibrated as reliable are followed.</span>
+<img src="assets/holsti-next.svg" alt="Holsti v1.0.1: shared fault symptoms across workloads converge into one common-cause incident" style="width: 100%; max-width: 300px; height: auto; display: block">
+<span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #0E9F6B">Shipped · Holsti v1.0.1, the flock</span>
+<span style="color: #3A4358">Resident sentinels catch silent stalls, a common-cause circuit breaker collapses shared faults across workloads into one page with zero writes, and thresholds are calibrated across 208 shadow-replayed cases.</span>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 24px; padding: 20px 0; border-top: 1px solid #E2E6EE; border-bottom: 1px solid #E2E6EE"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7388; padding-top: 3px">Open</span><span style="color: #3A4358">Agents in TypeScript; three small Rust programs where the numbers demanded them; one MCP server holds the only cluster credential. Apache-2.0.</span></div>
+<div style="display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 24px; padding: 20px 0; border-top: 1px solid #E2E6EE; border-bottom: 1px solid #E2E6EE"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7388; padding-top: 3px">Open</span><span style="color: #3A4358">Agents in TypeScript; three small Rust programs where measurements demanded them (intake, vllm-gate, rusage); one MCP server holds the only cluster credential. Apache-2.0.</span></div>
 </div>
 </section>
 
 <section id="safety" style="border-top: 1px solid #E2E6EE; background: #F6F8FB">
 <div style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7388">04 · Safety</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7388">04 · Safety</span>
 <h2 style="margin: 0; font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em">Safety that does not depend on the model.</h2>
 <p style="margin: 0; color: #3A4358">The agent that reads untrusted text holds no write token and no write tool. Every write passes six independent gates before it reaches the cluster.</p>
 </div>
-<ol aria-label="Six gates every write passes" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px">
-<li style="flex: 1 1 150px; background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7388">gate 1</span><span style="font-weight: 600">Runbook policy</span></li>
-<li style="flex: 1 1 150px; background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7388">gate 2</span><span style="font-weight: 600">Write token</span></li>
-<li style="flex: 1 1 150px; background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7388">gate 3</span><span style="font-weight: 600">Namespace allowlist</span></li>
-<li style="flex: 1 1 150px; background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7388">gate 4</span><span style="font-weight: 600">Action budget</span></li>
-<li style="flex: 1 1 150px; background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7388">gate 5</span><span style="font-weight: 600">256 Mi memory ceiling</span></li>
-<li style="flex: 1 1 150px; background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7388">gate 6</span><span style="font-weight: 600">Kubernetes RBAC</span></li>
-<li style="flex: 1 1 150px; background: #0B1020; color: #FFFFFF; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #98A0B5">then</span><span style="font-weight: 600">One reversible write</span></li>
+<ol aria-label="Six gates every write passes">
+<li style="background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #6B7388">gate 1</span><span style="font-weight: 600">Runbook policy</span></li>
+<li style="background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #6B7388">gate 2</span><span style="font-weight: 600">Write token</span></li>
+<li style="background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #6B7388">gate 3</span><span style="font-weight: 600">Namespace allowlist</span></li>
+<li style="background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #6B7388">gate 4</span><span style="font-weight: 600">Action budget</span></li>
+<li style="background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #6B7388">gate 5</span><span style="font-weight: 600">256 Mi memory ceiling</span></li>
+<li style="background: #FFFFFF; border: 1px solid #C8CFDC; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #6B7388">gate 6</span><span style="font-weight: 600">Kubernetes RBAC</span></li>
+<li style="background: #0B1020; color: #FFFFFF; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #98A0B5">then</span><span style="font-weight: 600">One reversible write</span></li>
 </ol>
 <p style="margin: 0; font-size: 16px; color: #3A4358">The docs keep a chapter on what is not defended. <a href="https://vigilioai.github.io/holsti/#s-residual" style="color: #0E9F6B; font-weight: 500">Read it →</a></p>
 </div>
@@ -164,17 +182,17 @@ div[style*="grid-template-columns: 150px"],div[style*="grid-template-columns: 17
 <section id="contact" style="border-top: 1px solid #0B1020; background: #0B1020; color: #FFFFFF">
 <div style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #98A0B5">05 · Pilot</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #98A0B5">05 · Pilot</span>
 <h2 style="margin: 0; font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em">Try it beside your own on-call.</h2>
 <p style="margin: 0; color: #C8CFDC; max-width: 620px">In shadow mode every write becomes a server-side dry run, so the cluster is unchanged while you compare Holsti's calls with your team's.</p>
 </div>
-<a href="mailto:x@vigilio.ai" style="background: #FFFFFF; color: #0B1020; padding: 15px 24px; border-radius: 4px; font-weight: 600">x@vigilio.ai</a>
+<a href="mailto:x@vigilio.ai" class="btn btn-inverted" style="padding: 15px 24px; border-radius: 4px; font-weight: 600">x@vigilio.ai</a>
 </div>
 </section>
 
 <section style="border-top: 1px solid #E2E6EE">
 <div style="max-width: 1180px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 24px 64px">
-<span style="flex: 1 1 260px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7388">06 · Company</span>
+<span style="flex: 1 1 260px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7388">06 · Company</span>
 <p style="flex: 1 1 560px; min-width: 0; margin: 0; font-size: 19px; line-height: 1.6">Vigilio is led by <span style="font-weight: 600">Chung-Hung (Walter) Tsai</span>, co-founder and CTO of Armorize Technologies (acquired by Proofpoint), where he created HackAlert and grew it to $5M ARR. He was later a tech lead at Yahoo.</p>
 </div>
 </section>
